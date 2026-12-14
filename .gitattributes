@@ -6,3 +6,7 @@
 *.bin binary
 *.pdf binary
 *.dll binary
+
+# Vendor drop must stay byte-identical to what WCH shipped (text files
+# included), so no EOL conversion at all under vendor/.
+vendor/** -text

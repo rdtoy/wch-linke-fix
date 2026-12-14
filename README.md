@@ -68,9 +68,10 @@ Patch pipeline: [`docs/firmware-patch-guide.md`](docs/firmware-patch-guide.md)
 ```powershell
 pip install capstone pyusb libusb
 
-# 1. get the official app image (WCH-LinkUtility\Firmware_Link\FIRMWARE_CH32V305.bin)
-#    or extract it from WCH-LinkE-APP-IAP.bin:
-python re/extract_fw.py WCH-LinkE-APP-IAP.bin -o FIRMWARE_CH32V305.bin
+# 1. official app image: the v2.23 one is bundled in this repository
+python re/extract_fw.py vendor/wch-linkutility/Firmware_Link/WCH-LinkE-APP-IAP.bin -o FIRMWARE_CH32V305.bin
+python re/extract_fw.py vendor/wch-linkutility/Firmware_Link/WCH-LinkE-APP-IAP.bin `
+       --compare vendor/wch-linkutility/Firmware_Link/FIRMWARE_CH32V305.bin   # -> IDENTICAL
 
 # 2. analyse (no file written), then patch
 python firmware-patch/wch_swjfix_patch.py FIRMWARE_CH32V305.bin --check
@@ -113,19 +114,26 @@ tools/wake_only.py              force the target into SWD DORMANT (reproduce the
 tools/dap_probe_state.py        which DAP command clears the poisoned state
 tools/hold_serial.js            emulate the VS Code serial monitor's DTR/RTS handling
 re/                             small reverse-engineering helpers for FHO/CH32V images
+vendor/wch-linkutility/         unmodified vendor firmware images and PDF manuals
 host-openocd/wch_linke_openocd_patch.ps1   legacy host-side workaround (not needed any more)
 ```
 
-## No binaries are shipped / 不附带二进制
+## Vendor files / 附带原厂文件
 
-WCH's firmware images (`FIRMWARE_CH32V305.bin`, `WCH-LinkE-APP-IAP.bin`) are
-proprietary and are **not** redistributed here. Get them from WCH-LinkUtility
-or from WCH's download page, then verify:
+`vendor/wch-linkutility/` holds **unmodified** copies of the firmware pack
+(`v40`) and manuals from WCH-LinkUtility 3.2.0.0 — the v2.23 LinkE app, the
+combined IAP image, the other probe models' images, and the PDF manuals. They
+are © WCH and **not** MIT-licensed; they are included so that every address,
+offset and hash in `docs/` can be reproduced. Details and per-file hashes:
+[`vendor/wch-linkutility/README.md`](vendor/wch-linkutility/README.md).
 
 | Image | Size | SHA256 |
 |---|---|---|
-| official v2.23 app | 99388 | `ACFF78AD06FEEA305F341081C7BA166F9B4E90028DCFDA0B11DDE58624201E3B` |
-| v2.23 + SWJ patch (patcher output) | 99428 | `5EF4DC43F43F2FB1955DC6C7BD6802859248CD979A158EBBB5754A8BF8D3B5C9` |
+| `FIRMWARE_CH32V305.bin` (official v2.23 app) | 99388 | `ACFF78AD06FEEA305F341081C7BA166F9B4E90028DCFDA0B11DDE58624201E3B` |
+| `FIRMWARE_CH32V305_swjfix.bin` (patcher output) | 99428 | `5EF4DC43F43F2FB1955DC6C7BD6802859248CD979A158EBBB5754A8BF8D3B5C9` |
+
+The patched image is deliberately not committed — regenerate it with the
+patcher, the result is byte-for-byte reproducible.
 
 ## Caveats / 注意事项
 

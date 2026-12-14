@@ -18,10 +18,12 @@
 # 依赖：pip install capstone pyusb libusb
 $py = "python"
 
-# 0) 拿到官方 app 镜像（两选一）
-#    - WCH-LinkUtility 安装目录 \Firmware_Link\FIRMWARE_CH32V305.bin
+# 0) 拿到官方 app 镜像（三选一）
+#    - 本仓库已带：vendor/wch-linkutility/Firmware_Link/FIRMWARE_CH32V305.bin
+#    - 或从 WCH-LinkUtility 安装目录 / WCH 官网获取
 #    - 或用 re\extract_fw.py 从 WCH-LinkE-APP-IAP.bin 提取
-& $py re\extract_fw.py WCH-LinkE-APP-IAP.bin -o FIRMWARE_CH32V305.bin
+& $py re\extract_fw.py vendor\wch-linkutility\Firmware_Link\WCH-LinkE-APP-IAP.bin `
+       -o FIRMWARE_CH32V305.bin
 
 # 1) 先只分析，不改文件：打印找到的 handler / emitter / pin-init
 & $py firmware-patch\wch_swjfix_patch.py FIRMWARE_CH32V305.bin --check
@@ -289,7 +291,9 @@ $tgt = "target/rp2350.cfg"
 
 ## 6. 回退 / 救砖
 
-- **软件回退**：直接刷官方固件即可，官方文件会覆盖掉末尾的 trampoline。
+- **软件回退**：直接刷官方固件即可（仓库内：
+  `vendor/wch-linkutility/Firmware_Link/FIRMWARE_CH32V305.bin`），官方文件会覆盖掉
+  末尾的 trampoline。
 - **进 IAP**：app 正常运行时发送 `81 0f 01 01`（`linke_iap.py` 自动做）。
   app 崩溃时在探针上按住 IAP/BOOT 键上电进入 `4348:55e0`。
 - 本补丁只改 `DAP_SWJ_Sequence` 路径，**不影响上电和 USB 枚举**，所以即使补丁逻辑
@@ -326,4 +330,5 @@ $tgt = "target/rp2350.cfg"
 | `tools/wake_only.py` | 强制目标进入 / 验证 SWD-DORMANT |
 | `tools/dap_probe_state.py` | 哪些 CMSIS-DAP 命令能清掉"污染"状态（矩阵） |
 | `tools/hold_serial.js` | 复现 VS Code 串口监视器的 DTR/RTS 行为 |
+| `vendor/wch-linkutility/` | 官方固件镜像与用户手册（WCH 版权，仅用于复现） |
 | `host-openocd/wch_linke_openocd_patch.ps1` | 旧的 OpenOCD 侧补丁（现已不需要，仅备选） |

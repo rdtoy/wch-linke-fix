@@ -133,9 +133,9 @@ IAP 恢复入口是 `81 0f 01 01`；若 app 已崩溃，按住探针的 IAP/BOOT
 | 官方 v2.23 `FIRMWARE_CH32V305.bin` | 99388 | `ACFF78AD06FEEA305F341081C7BA166F9B4E90028DCFDA0B11DDE58624201E3B` |
 | 打补丁后 `FIRMWARE_CH32V305_v2.23_swjfix.bin` | 99428 | `5EF4DC43F43F2FB1955DC6C7BD6802859248CD979A158EBBB5754A8BF8D3B5C9` |
 
-官方文件来自 WCH-LinkUtility 安装目录的 `Firmware_Link\FIRMWARE_CH32V305.bin`；
-二进制不再分发（见 `README.md`），可用 `re/extract_fw.py` 从 IAP 镜像取出并核对上面的
-SHA256。
+官方文件（WCH-LinkUtility 3.2.0.0，固件包 `v40`）原样收录在
+`vendor/wch-linkutility/Firmware_Link/`，WCH 版权、不属于本仓库的 MIT 许可，仅用于复现；
+如需自己核对来源，见 `vendor/wch-linkutility/README.md`。
 
 ## 回退
 

@@ -4,11 +4,12 @@ __pycache__/
 .venv/
 venv/
 
-# Vendor firmware images are proprietary; do not commit them.
-# (The patcher writes *_swjfix.bin next to its input.)
-FIRMWARE_CH32V305*.bin
-WCH-LinkE-APP-IAP*.bin
-*.swjfix.bin
+# Patched images and locally extracted copies are build artefacts, not sources.
+# The unmodified vendor images under vendor/ are tracked on purpose.
+*_swjfix.bin
+/WCH-LinkE-APP-IAP*.bin
+/FIRMWARE_CH32V305*.bin
+/firmware_app.bin
 
 # Local scratch
 *.log
