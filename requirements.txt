@@ -1,0 +1,4 @@
+# Requires Python 3.9+
+capstone>=5.0            # disassembly for firmware-patch/ and re/
+pyusb>=1.2               # raw USB access to the probe application (1a86:8012)
+libusb>=1.0.26           # ships libusb-1.0.dll, used as the pyusb backend

@@ -1,0 +1,8 @@
+# Store LF in the repository; PowerShell scripts keep CRLF on checkout.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+
+# Binaries
+*.bin binary
+*.pdf binary
+*.dll binary
